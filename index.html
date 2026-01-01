@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>A GLIMPS OF 2025</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background: radial-gradient(circle at top, #2b1b2f, #0f0b14);
+  color: #fff;
+  min-height: 100vh;
+}
+
+/* Website border */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 18px;
+  border: 1.5px solid rgba(255,215,160,0.45);
+  border-radius: 22px;
+  pointer-events: none;
+  z-index: 999;
+}
+
+/* Film grain */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 998;
+  animation: grainMove 1s steps(2) infinite;
+}
+
+@keyframes grainMove {
+  0% { transform: translate(0,0); }
+  50% { transform: translate(1px,-1px); }
+  100% { transform: translate(0,0); }
+}
+
+/* Hero */
+.hero {
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  text-align: center;
+}
+
+.hero h1 {
+  font-size: 3.6rem;
+  color: #ffd7a0;
+  text-shadow: 0 0 35px rgba(255,215,160,0.6);
+}
+
+.hero p {
+  margin-top: 14px;
+  font-size: 1.2rem;
+  opacity: 0.85;
+}
+
+/* Glass blocks */
+.glass {
+  max-width: 900px;
+  margin: 120px auto;
+  padding: 60px 40px;
+  background: rgba(255,255,255,0.08);
+  backdrop-filter: blur(14px);
+  border-radius: 28px;
+  border: 1px solid rgba(255,215,160,0.35);
+}
+
+.glass h2 {
+  text-align: center;
+  color: #ffd7a0;
+  font-size: 2.3rem;
+  margin-bottom: 18px;
+}
+
+.glass p {
+  text-align: center;
+  margin-bottom: 40px;
+  line-height: 1.9;
+}
+
+/* Memory stack */
+.memories { position: relative; }
+
+/* Polaroid */
+.photo {
+  width: 300px;
+  margin: 80px 0;
+  padding: 16px 16px 36px;
+  background: #fff;
+  border-radius: 6px;
+  position: relative;
+  box-shadow: 0 25px 45px rgba(0,0,0,0.7);
+  opacity: 0;
+  transform: translateY(70px) scale(0.9);
+  transition: all 1.2s ease;
+}
+
+.photo img {
+  width: 100%;
+  border-radius: 3px;
+}
+
+.photo:nth-child(odd) { margin-left: 0; transform: translateY(70px) rotate(-5deg) scale(0.9); }
+.photo:nth-child(even) { margin-left: auto; transform: translateY(70px) rotate(5deg) scale(0.9); }
+
+.photo.show {
+  opacity: 1;
+  transform: translateY(0) rotate(0) scale(1);
+}
+
+/* Tape */
+.photo::before {
+  content: "";
+  position: absolute;
+  top: -18px;
+  left: 50%;
+  width: 90px;
+  height: 32px;
+  background: rgba(255,235,180,0.75);
+  transform: translateX(-50%) rotate(-4deg);
+  border-radius: 3px;
+}
+
+.photo:nth-child(even)::before {
+  transform: translateX(-50%) rotate(4deg);
+}
+
+/* Final message */
+.hidden {
+  max-width: 700px;
+  margin: 160px auto;
+  padding: 60px 40px;
+  text-align: center;
+  opacity: 0;
+  transition: opacity 2s ease;
+}
+
+.hidden.show { opacity: 1; }
+
+/* Mobile */
+@media(max-width:600px){
+  .photo { margin-left: auto !important; margin-right: auto; }
+}
+</style>
+</head>
+
+<body>
+
+<section class="hero">
+  <h1>HARSHITA'S 2025</h1>
+  <p>A glimpse through a window</p>
+</section>
+
+<!-- BLOCK 1 -->
+<section class="glass">
+  <h2>First  the best Moments</h2>
+  <p>Just some finest memories around the year.</p>
+  <div class="memories">
+    <div class="photo"><img src="images/img1.jpeg"></div>
+<div class="photo"><img src="images/img2.jpeg"></div>
+
+</section>
+
+<!-- BLOCK 2 -->
+<section class="glass">
+  <h2>Quiet Smiles</h2>
+  <p>The ones that stayed longer than words.</p>
+  <div class="memories">
+    <div class="photo"><img src="images/img3.jpeg"></div>
+    <div class="photo"><img src="images/img4.jpeg"></div>
+  </div>
+</section>
+
+<!-- BLOCK 3 -->
+<section class="glass">
+  <h2>Memories to Keep</h2>
+  <p>The best ones never ask permission.</p>
+  <div class="memories">
+    <div class="photo"><img src="images/img5.png"></div>
+    <div class="photo"><img src="images/img6.png"></div>
+  </div>
+</section>
+
+<!-- BLOCK 4 -->
+<section class="glass">
+  <h2>Unplanned Moments</h2>
+  <p>Not shared. Just quietly held.</p>
+  <div class="memories">
+    <div class="photo"><img src="images/img7.jpeg"></div>
+    <div class="photo"><img src="images/img8.jpeg"></div>
+  </div>
+</section>
+
+<div class="hidden" id="finalMessage">
+  <p>
+    Somewhere between these moments,<br>
+    you became my favorite one.
+  </p>
+</div>
+
+<script>
+const photos = document.querySelectorAll('.photo');
+const finalMessage = document.getElementById('finalMessage');
+
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) entry.target.classList.add('show');
+  });
+}, { threshold: 0.3 });
+
+photos.forEach(photo => observer.observe(photo));
+
+window.addEventListener('scroll', () => {
+  if (window.innerHeight + window.scrollY >= document.body.offsetHeight - 80) {
+    finalMessage.classList.add('show');
+  }
+});
+</script>
+
+</body>
+</html>
